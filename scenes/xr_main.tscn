@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://b3aykxvqte0b"]
+
+[ext_resource type="Script" uid="uid://caa16qem2hjuf" path="res://start_xr.gd" id="1_1fyq6"]
+[ext_resource type="Script" uid="uid://g3xu4207c7kx" path="res://scenes/desktop_camera.gd" id="2_3carf"]
+
+[sub_resource type="Environment" id="Environment_3xwry"]
+tonemap_mode = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_s2d7e"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b3bof"]
+cull_mode = 2
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_1fyq6"]
+size = Vector3(1.5, 0.9, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grxrt"]
+shading_mode = 0
+albedo_color = Color(0.54509807, 0.3529412, 0.16862746, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b3bof"]
+size = Vector3(1.56, 0.06, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qwytd"]
+shading_mode = 0
+albedo_color = Color(0.54509807, 0.3529412, 0.16862746, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3carf"]
+size = Vector3(0.06, 0.9, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bfvqv"]
+shading_mode = 0
+albedo_color = Color(0.54509807, 0.3529412, 0.16862746, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qwytd"]
+size = Vector3(0.06, 0.9, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m238l"]
+shading_mode = 0
+albedo_color = Color(0.54509807, 0.3529412, 0.16862746, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bfvqv"]
+size = Vector3(1.56, 0.06, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u44x4"]
+size = Vector3(1.5, 0.9, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fom8w"]
+shading_mode = 0
+albedo_color = Color(0.3529412, 0.20392157, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u44x4"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.22
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b3bof"]
+top_radius = 0.012
+bottom_radius = 0.0
+height = 0.035
+radial_segments = 16
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_u44x4"]
+radius = 0.005
+
+[node name="XRStartup" type="Node3D" unique_id=1462870936]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1465951251]
+environment = SubResource("Environment_3xwry")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=137485524]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+directional_shadow_max_distance = 1.0
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1285450996]
+
+[node name="LeftController" type="XRController3D" parent="XROrigin3D" unique_id=2105787677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, 0)
+tracker = &"left_hand"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftController" unique_id=688901794]
+mesh = SubResource("BoxMesh_s2d7e")
+
+[node name="RightController" type="XRController3D" parent="XROrigin3D" unique_id=1494206409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0)
+tracker = &"right_hand"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightController" unique_id=666118192]
+mesh = SubResource("BoxMesh_s2d7e")
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1347237369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+current = true
+
+[node name="LeftHand" type="XRNode3D" parent="XROrigin3D" unique_id=1204670794]
+tracker = &"/user/hand_tracker/left"
+show_when_tracked = true
+
+[node name="OpenXRFbHandTrackingMesh" type="OpenXRFbHandTrackingMesh" parent="XROrigin3D/LeftHand" unique_id=1350331298]
+
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/LeftHand/OpenXRFbHandTrackingMesh" unique_id=360911543]
+
+[node name="RightHand" type="XRNode3D" parent="XROrigin3D" unique_id=180941443]
+tracker = &"/user/hand_tracker/right"
+show_when_tracked = true
+
+[node name="OpenXRFbHandTrackingMesh" type="OpenXRFbHandTrackingMesh" parent="XROrigin3D/RightHand" unique_id=172091421]
+hand = 1
+bones/0/name = "RightPalm"
+bones/1/name = "RightHand"
+bones/2/name = "RightThumbMetacarpal"
+bones/3/name = "RightThumbProximal"
+bones/4/name = "RightThumbDistal"
+bones/5/name = "RightThumbTip"
+bones/6/name = "RightIndexMetacarpal"
+bones/7/name = "RightIndexProximal"
+bones/8/name = "RightIndexIntermediate"
+bones/9/name = "RightIndexDistal"
+bones/10/name = "RightIndexTip"
+bones/11/name = "RightMiddleMetacarpal"
+bones/12/name = "RightMiddleProximal"
+bones/13/name = "RightMiddleIntermediate"
+bones/14/name = "RightMiddleDistal"
+bones/15/name = "RightMiddleTip"
+bones/16/name = "RightRingMetacarpal"
+bones/17/name = "RightRingProximal"
+bones/18/name = "RightRingIntermediate"
+bones/19/name = "RightRingDistal"
+bones/20/name = "RightRingTip"
+bones/21/name = "RightLittleMetacarpal"
+bones/22/name = "RightLittleProximal"
+bones/23/name = "RightLittleIntermediate"
+bones/24/name = "RightLittleDistal"
+bones/25/name = "RightLittleTip"
+
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/RightHand/OpenXRFbHandTrackingMesh" unique_id=796084378]
+hand_tracker = &"/user/hand_tracker/right"
+
+[node name="StartXR" type="Node" parent="." unique_id=944629915]
+script = ExtResource("1_1fyq6")
+
+[node name="MathsEnvironment" type="Node3D" parent="." unique_id=1064169238]
+
+[node name="WhiteboardParent" type="Node3D" parent="MathsEnvironment" unique_id=201448263]
+
+[node name="Whiteboard" type="MeshInstance3D" parent="MathsEnvironment/WhiteboardParent" unique_id=1504234049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2)
+material_override = SubResource("StandardMaterial3D_b3bof")
+mesh = SubResource("BoxMesh_1fyq6")
+
+[node name="TopFrame" type="MeshInstance3D" parent="MathsEnvironment/WhiteboardParent" unique_id=1494244751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.98, -2)
+material_override = SubResource("StandardMaterial3D_grxrt")
+mesh = SubResource("BoxMesh_b3bof")
+
+[node name="LeftFrame" type="MeshInstance3D" parent="MathsEnvironment/WhiteboardParent" unique_id=1232587745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 1.5, -2)
+material_override = SubResource("StandardMaterial3D_qwytd")
+mesh = SubResource("BoxMesh_3carf")
+
+[node name="RightFrame" type="MeshInstance3D" parent="MathsEnvironment/WhiteboardParent" unique_id=605891275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.5, -2)
+material_override = SubResource("StandardMaterial3D_bfvqv")
+mesh = SubResource("BoxMesh_qwytd")
+
+[node name="BottomFrame" type="MeshInstance3D" parent="MathsEnvironment/WhiteboardParent" unique_id=1291053454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, -2)
+material_override = SubResource("StandardMaterial3D_m238l")
+mesh = SubResource("BoxMesh_bfvqv")
+
+[node name="WhiteboardCollision" type="StaticBody3D" parent="MathsEnvironment/WhiteboardParent" unique_id=924838968]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MathsEnvironment/WhiteboardParent/WhiteboardCollision" unique_id=1388059249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2)
+shape = SubResource("BoxShape3D_u44x4")
+
+[node name="DesktopCamera" type="Camera3D" parent="MathsEnvironment" unique_id=1350697762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+current = true
+script = ExtResource("2_3carf")
+
+[node name="PenParent" type="Node3D" parent="MathsEnvironment" unique_id=898445974]
+
+[node name="Pen" type="Node3D" parent="MathsEnvironment/PenParent" unique_id=1291688902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.5, -1.8)
+
+[node name="PenBody" type="MeshInstance3D" parent="MathsEnvironment/PenParent/Pen" unique_id=297753634]
+material_override = SubResource("StandardMaterial3D_fom8w")
+mesh = SubResource("CylinderMesh_u44x4")
+
+[node name="PenTip" type="MeshInstance3D" parent="MathsEnvironment/PenParent/Pen" unique_id=899824881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.116, 0)
+mesh = SubResource("CylinderMesh_b3bof")
+
+[node name="PenTipCollision" type="Area3D" parent="MathsEnvironment/PenParent/Pen" unique_id=1696389802]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MathsEnvironment/PenParent/Pen/PenTipCollision" unique_id=1077462285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12627053, 0)
+shape = SubResource("SphereShape3D_u44x4")
