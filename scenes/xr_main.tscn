@@ -2,12 +2,20 @@
 
 [ext_resource type="Script" uid="uid://caa16qem2hjuf" path="res://start_xr.gd" id="1_1fyq6"]
 [ext_resource type="Script" uid="uid://g3xu4207c7kx" path="res://scenes/desktop_camera.gd" id="2_3carf"]
+[ext_resource type="Script" uid="uid://dmev5ey3rgnso" path="res://scenes/finger_tracker.gd" id="2_bja20"]
+[ext_resource type="Script" uid="uid://dskqwmx1tqpnh" path="res://scenes/whiteboard_parent.gd" id="2_qwytd"]
+[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="4_bfvqv"]
+[ext_resource type="Script" uid="uid://2k4kfsxf4lhx" path="res://scenes/drawing_canvas.gd" id="4_sg4qo"]
+[ext_resource type="Script" uid="uid://bfrlpbsqg5lqr" path="res://addons/godot-xr-tools/objects/pickable.gd" id="5_m238l"]
+[ext_resource type="PackedScene" uid="uid://ctw7nbntd5pcj" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand_right.tscn" id="7_sg4qo"]
+[ext_resource type="Script" uid="uid://clr2f1rhpwjjk" path="res://scenes/question_area.gd" id="8_dyqt7"]
+[ext_resource type="PackedScene" uid="uid://xw8psqobrfwd" path="res://scenes/answer_keypad.tscn" id="10_g7akx"]
 
 [sub_resource type="Environment" id="Environment_3xwry"]
 tonemap_mode = 2
 
-[sub_resource type="BoxMesh" id="BoxMesh_s2d7e"]
-size = Vector3(0.1, 0.1, 0.1)
+[sub_resource type="SphereShape3D" id="SphereShape3D_b3bof"]
+radius = 0.015
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b3bof"]
 cull_mode = 2
@@ -47,6 +55,13 @@ size = Vector3(1.56, 0.06, 0.06)
 [sub_resource type="BoxShape3D" id="BoxShape3D_u44x4"]
 size = Vector3(1.5, 0.9, 0.03)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g7akx"]
+resource_local_to_scene = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_u44x4"]
+material = SubResource("StandardMaterial3D_g7akx")
+size = Vector2(1.5, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fom8w"]
 shading_mode = 0
 albedo_color = Color(0.3529412, 0.20392157, 1, 1)
@@ -66,6 +81,13 @@ radial_segments = 16
 [sub_resource type="SphereShape3D" id="SphereShape3D_u44x4"]
 radius = 0.005
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_b3bof"]
+height = 0.22
+radius = 0.012
+
+[sub_resource type="BoxMesh" id="BoxMesh_u44x4"]
+size = Vector3(1.2, 1, 0.02)
+
 [node name="XRStartup" type="Node3D" unique_id=1462870936]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1465951251]
@@ -81,15 +103,15 @@ directional_shadow_max_distance = 1.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, 0)
 tracker = &"left_hand"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftController" unique_id=688901794]
-mesh = SubResource("BoxMesh_s2d7e")
+[node name="FunctionPickup" parent="XROrigin3D/LeftController" unique_id=1979414672 instance=ExtResource("4_bfvqv")]
+ranged_enable = false
 
 [node name="RightController" type="XRController3D" parent="XROrigin3D" unique_id=1494206409]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0)
 tracker = &"right_hand"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightController" unique_id=666118192]
-mesh = SubResource("BoxMesh_s2d7e")
+[node name="FunctionPickup" parent="XROrigin3D/RightController" unique_id=1990458604 instance=ExtResource("4_bfvqv")]
+ranged_enable = false
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1347237369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
@@ -139,12 +161,21 @@ bones/25/name = "RightLittleTip"
 [node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/RightHand/OpenXRFbHandTrackingMesh" unique_id=796084378]
 hand_tracker = &"/user/hand_tracker/right"
 
+[node name="FingerTracker" type="Node3D" parent="XROrigin3D" unique_id=280681651]
+script = ExtResource("2_bja20")
+
+[node name="FingerArea" type="Area3D" parent="XROrigin3D/FingerTracker" unique_id=339269727]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/FingerTracker/FingerArea" unique_id=1242073780]
+shape = SubResource("SphereShape3D_b3bof")
+
 [node name="StartXR" type="Node" parent="." unique_id=944629915]
 script = ExtResource("1_1fyq6")
 
 [node name="MathsEnvironment" type="Node3D" parent="." unique_id=1064169238]
 
 [node name="WhiteboardParent" type="Node3D" parent="MathsEnvironment" unique_id=201448263]
+script = ExtResource("2_qwytd")
 
 [node name="Whiteboard" type="MeshInstance3D" parent="MathsEnvironment/WhiteboardParent" unique_id=1504234049]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2)
@@ -177,6 +208,17 @@ mesh = SubResource("BoxMesh_bfvqv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2)
 shape = SubResource("BoxShape3D_u44x4")
 
+[node name="WhiteboardCanvas" type="SubViewport" parent="MathsEnvironment/WhiteboardParent" unique_id=794911125]
+size = Vector2i(1024, 1024)
+render_target_update_mode = 4
+
+[node name="DrawingCanvas" type="Node2D" parent="MathsEnvironment/WhiteboardParent/WhiteboardCanvas" unique_id=262527438]
+script = ExtResource("4_sg4qo")
+
+[node name="WritingSurface" type="MeshInstance3D" parent="MathsEnvironment/WhiteboardParent" unique_id=1992344060]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.5, -1.984)
+mesh = SubResource("PlaneMesh_u44x4")
+
 [node name="DesktopCamera" type="Camera3D" parent="MathsEnvironment" unique_id=1350697762]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 current = true
@@ -184,8 +226,13 @@ script = ExtResource("2_3carf")
 
 [node name="PenParent" type="Node3D" parent="MathsEnvironment" unique_id=898445974]
 
-[node name="Pen" type="Node3D" parent="MathsEnvironment/PenParent" unique_id=1291688902]
+[node name="Pen" type="RigidBody3D" parent="MathsEnvironment/PenParent" unique_id=211668897]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.5, -1.8)
+collision_layer = 4
+mass = 0.004
+gravity_scale = 0.0
+continuous_cd = true
+script = ExtResource("5_m238l")
 
 [node name="PenBody" type="MeshInstance3D" parent="MathsEnvironment/PenParent/Pen" unique_id=297753634]
 material_override = SubResource("StandardMaterial3D_fom8w")
@@ -200,3 +247,31 @@ mesh = SubResource("CylinderMesh_b3bof")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MathsEnvironment/PenParent/Pen/PenTipCollision" unique_id=1077462285]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12627053, 0)
 shape = SubResource("SphereShape3D_u44x4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MathsEnvironment/PenParent/Pen" unique_id=785937563]
+shape = SubResource("CylinderShape3D_b3bof")
+
+[node name="GrabPointHandRight" parent="MathsEnvironment/PenParent/Pen" unique_id=1370508058 instance=ExtResource("7_sg4qo")]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, -0.09078717)
+visible = true
+
+[node name="QuestionArea" type="Node3D" parent="." unique_id=697275599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.5, -2)
+script = ExtResource("8_dyqt7")
+
+[node name="Background" type="MeshInstance3D" parent="QuestionArea" unique_id=2104600809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, 0)
+mesh = SubResource("BoxMesh_u44x4")
+
+[node name="QuestionText" type="Label3D" parent="QuestionArea" unique_id=2043958705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.3, 0.03)
+text = "Solve for X
+
+3X + 5 = 20"
+font_size = 15
+
+[node name="AnswerKeypad" parent="QuestionArea" unique_id=207938941 instance=ExtResource("10_g7akx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0.15)
+
+[connection signal="body_entered" from="MathsEnvironment/PenParent/Pen/PenTipCollision" to="MathsEnvironment/WhiteboardParent" method="_on_pen_tip_collision_body_entered"]
+[connection signal="body_exited" from="MathsEnvironment/PenParent/Pen/PenTipCollision" to="MathsEnvironment/WhiteboardParent" method="_on_pen_tip_collision_body_exited"]

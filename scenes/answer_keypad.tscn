@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://xw8psqobrfwd"]
+
+[ext_resource type="Script" uid="uid://c84ud5aif4dco" path="res://scenes/answer_keypad.gd" id="1_dui61"]
+[ext_resource type="PackedScene" uid="uid://xcn3fgd4hcsq" path="res://scenes/keypad_button.tscn" id="2_pvbuf"]
+
+[node name="AnswerKeypad" type="Node3D" unique_id=207938941]
+script = ExtResource("1_dui61")
+
+[node name="Display" type="Label3D" parent="." unique_id=2109711910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23941147, 0)
+text = "Answer:"
+font_size = 20
+
+[node name="Buttons" type="Node3D" parent="." unique_id=1481553273]
+
+[node name="KeypadButton1" parent="Buttons" unique_id=1682770965 instance=ExtResource("2_pvbuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.1, 0)
+button_value = "1"
+
+[node name="Label3D" type="Label3D" parent="Buttons/KeypadButton1" unique_id=209039105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+text = "1
+"
+font_size = 10
+
+[node name="KeypadButton2" parent="Buttons" unique_id=1324148130 instance=ExtResource("2_pvbuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+button_value = "2"
+
+[node name="Label3D" type="Label3D" parent="Buttons/KeypadButton2" unique_id=448230277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+text = "2"
+font_size = 10
+
+[node name="KeypadButton3" parent="Buttons" unique_id=799317970 instance=ExtResource("2_pvbuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.1, 0)
+button_value = "3"
+
+[node name="Label3D" type="Label3D" parent="Buttons/KeypadButton3" unique_id=1767592443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+text = "3"
+font_size = 10
+
+[node name="KeypadButton4" parent="Buttons" unique_id=689496977 instance=ExtResource("2_pvbuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0, 0)
+button_value = "4"
+
+[node name="Label3D" type="Label3D" parent="Buttons/KeypadButton4" unique_id=287724595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+text = "4"
+font_size = 10
+
+[node name="KeypadButton5" parent="Buttons" unique_id=322582933 instance=ExtResource("2_pvbuf")]
+button_value = "5"
+
+[node name="Label3D" type="Label3D" parent="Buttons/KeypadButton5" unique_id=231084881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+text = "5
+"
+font_size = 10
+
+[node name="KeypadButton6" parent="Buttons" unique_id=1486130401 instance=ExtResource("2_pvbuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0, 0)
+button_value = "6"
+
+[node name="Label3D" type="Label3D" parent="Buttons/KeypadButton6" unique_id=1934432674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+text = "6"
+font_size = 10
+
+[node name="KeypadButton7" parent="Buttons" unique_id=747296075 instance=ExtResource("2_pvbuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, -0.1, 0)
+button_value = "7"
+
+[node name="Label3D" type="Label3D" parent="Buttons/KeypadButton7" unique_id=937552962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+text = "7"
+font_size = 10
+
+[node name="KeypadButton8" parent="Buttons" unique_id=493386773 instance=ExtResource("2_pvbuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+button_value = "8"
+
+[node name="Label3D" type="Label3D" parent="Buttons/KeypadButton8" unique_id=1642987921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+text = "8"
+font_size = 10
+
+[node name="KeypadButton9" parent="Buttons" unique_id=470537124 instance=ExtResource("2_pvbuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, -0.1, 0)
+constant_linear_velocity = Vector3(0.14, -0.1, 0)
+button_value = "9"
+
+[node name="Label3D" type="Label3D" parent="Buttons/KeypadButton9" unique_id=1308122060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+text = "9"
+font_size = 10
+
+[node name="KeypadButton0" parent="Buttons" unique_id=2043588329 instance=ExtResource("2_pvbuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+button_value = "0"
+
+[node name="Label3D" type="Label3D" parent="Buttons/KeypadButton0" unique_id=1539446020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+text = "0
+"
+font_size = 10
+
+[node name="Submit" parent="Buttons" unique_id=724680151 instance=ExtResource("2_pvbuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, -0.2, 0)
+button_value = "SUBMIT"
+
+[node name="Label3D" type="Label3D" parent="Buttons/Submit" unique_id=1393656747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+text = "Submit"
+font_size = 8
+
+[node name="Clear" parent="Buttons" unique_id=647487791 instance=ExtResource("2_pvbuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, -0.2, 0)
+button_value = "CLEAR"
+
+[node name="Label3D" type="Label3D" parent="Buttons/Clear" unique_id=325188859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+text = "CLR
+"
+font_size = 8
+
+[node name="Feedback" type="Label3D" parent="." unique_id=1114014088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46732834, 0.012859106, 0.09914523)
