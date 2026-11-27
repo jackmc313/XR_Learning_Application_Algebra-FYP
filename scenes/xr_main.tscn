@@ -273,5 +273,13 @@ font_size = 15
 [node name="AnswerKeypad" parent="QuestionArea" unique_id=207938941 instance=ExtResource("10_g7akx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0.15)
 
+[node name="APIRequest" type="HTTPRequest" parent="QuestionArea" unique_id=1682775998]
+
+[node name="AIResponse" type="Label3D" parent="QuestionArea" unique_id=789129941]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.75, 0.5, 0.7249644)
+text = "Hints here:"
+font_size = 12
+autowrap_mode = 2
+
 [connection signal="body_entered" from="MathsEnvironment/PenParent/Pen/PenTipCollision" to="MathsEnvironment/WhiteboardParent" method="_on_pen_tip_collision_body_entered"]
 [connection signal="body_exited" from="MathsEnvironment/PenParent/Pen/PenTipCollision" to="MathsEnvironment/WhiteboardParent" method="_on_pen_tip_collision_body_exited"]
